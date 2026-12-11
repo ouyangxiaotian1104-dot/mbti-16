@@ -631,7 +631,7 @@
         class="dog-sprite-avatar"
         role="img"
         aria-label="${DOGS[code].dog}"
-        style="--sprite-x:${col * 33.3333}%;--sprite-y:${row * 33.3333}%;--sprite-url:url('${ASSET_PREFIX}dog-sprite.jpg?v=sprite-v1');">
+        style="--sprite-x:${col * 33.3333}%;--sprite-y:${row * 33.3333}%;--sprite-url:url('${ASSET_PREFIX}dog-sprite.jpg?v=sprite-v2');">
       </div>`;
   }
 
