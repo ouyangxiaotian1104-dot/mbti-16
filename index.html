@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f1e5">
+  <meta name="description" content="20 道生活情境题，找到你是哪一种修勾人格。原创自我探索小测，不是临床诊断。">
+  <title>你是哪只修勾？｜16种修勾人格</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-noise" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="返回首页">
+      <span class="brand-mark">16</span>
+      <span>修勾研究所 <small>DOG PERSONA LAB</small></span>
+    </a>
+    <button class="history-button" id="historyButton" type="button">我的记录</button>
+  </header>
+
+  <main class="app-shell">
+    <section class="screen home-screen" id="homeScreen">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> ORIGINAL SELF-EXPLORATION QUIZ</p>
+          <h1>你是<br><em>哪只修勾？</em></h1>
+          <p class="hero-lead">不是测你适合养什么狗，<br>是测你遇到事情时，最像哪只小狗。</p>
+          <div class="hero-actions">
+            <button class="primary-button" id="startButton" type="button">
+              开始 20 题测试 <span aria-hidden="true">→</span>
+            </button>
+            <span class="time-note">约 3 分钟 · 无需登录</span>
+          </div>
+        </div>
+        <div class="hero-art">
+          <div class="hero-sticker">修勾<br>出没</div>
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="featured-dog" id="featuredDog"></div>
+          <div class="floating-note note-top">不是品种鉴定</div>
+          <div class="floating-note note-bottom">是一只很像你的小狗</div>
+        </div>
+      </div>
+
+      <div class="proof-strip">
+        <span>16 种修勾人格</span>
+        <span>4 个日常维度</span>
+        <span>结果可复制分享</span>
+      </div>
+
+      <section class="dog-index-section" aria-labelledby="indexTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span></span> THE DOG INDEX</p>
+            <h2 id="indexTitle">今天想认识哪一只？</h2>
+          </div>
+          <p>每只修勾代表一种处理生活的方式。先看看，谁最像你和你的朋友。</p>
+        </div>
+        <div class="dog-grid" id="dogGrid"></div>
+      </section>
+
+      <section class="how-section">
+        <div class="section-heading compact">
+          <div>
+            <p class="eyebrow"><span></span> HOW IT WORKS</p>
+            <h2>不用想太久，选第一反应。</h2>
+          </div>
+        </div>
+        <div class="steps">
+          <article>
+            <span>01</span>
+            <h3>看生活场景</h3>
+            <p>聚会、冲突、计划、临时变化，都是你熟悉的日常。</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>二选一作答</h3>
+            <p>没有标准答案，选更像你自然反应的那一项。</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>领取修勾说明书</h3>
+            <p>得到你的修勾称号、相处方式和最合拍的朋友。</p>
+          </article>
+        </div>
+      </section>
+
+      <p class="disclaimer">
+        本测试为原创娱乐与自我探索工具，不是 MBTI 官方测评，也不是心理诊断，不应用于招聘、医疗或其他重要决策。
+      </p>
+    </section>
+
+    <section class="screen quiz-screen is-hidden" id="quizScreen" aria-live="polite">
+      <div class="quiz-topbar">
+        <button class="back-button" id="backHomeButton" type="button" aria-label="返回首页">←</button>
+        <div class="progress-wrap">
+          <div class="progress-labels">
+            <span id="dimensionLabel">社交电量</span>
+            <span id="questionCounter">1 / 20</span>
+          </div>
+          <div class="progress-track"><span id="progressFill"></span></div>
+        </div>
+      </div>
+
+      <article class="question-card">
+        <div class="question-meta">
+          <span id="questionNumber">QUESTION 001</span>
+          <span>没有标准答案</span>
+        </div>
+        <h2 id="questionTitle"></h2>
+        <p id="questionContext"></p>
+        <div class="answer-list" id="answerList" role="group" aria-label="选择更像你的选项"></div>
+      </article>
+
+      <div class="quiz-actions">
+        <button class="text-button" id="previousButton" type="button">← 上一题</button>
+        <button class="primary-button" id="nextButton" type="button" disabled>下一题 <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <section class="screen result-screen is-hidden" id="resultScreen" aria-live="polite">
+      <div class="result-topline">
+        <span>YOUR DOG PERSONA</span>
+        <span id="resultQuestionCount">20 道题</span>
+      </div>
+
+      <div class="result-hero">
+        <div class="result-copy">
+          <p class="eyebrow"><span></span> YOUR MATCH</p>
+          <h1 id="resultDog"></h1>
+          <h2 id="resultTitle"></h2>
+          <div class="result-code-card">
+            <strong id="resultMbtiCode"></strong>
+            <div>
+              <span>四字母倾向参考</span>
+              <small id="resultCodeNote"></small>
+            </div>
+          </div>
+          <p class="result-summary" id="resultSummary"></p>
+        </div>
+        <div class="result-avatar-wrap">
+          <div class="avatar-halo"></div>
+          <div class="result-avatar" id="resultAvatar"></div>
+        </div>
+      </div>
+
+      <section class="axis-section" aria-labelledby="axisTitle">
+        <div class="section-heading compact">
+          <div>
+            <p class="eyebrow"><span></span> YOUR TENDENCIES</p>
+            <h2 id="axisTitle">你的四种日常倾向</h2>
+          </div>
+        </div>
+        <div class="axis-list" id="axisList"></div>
+      </section>
+
+      <section class="report-grid">
+        <article class="report-card">
+          <span class="card-number">01</span>
+          <h3>最像你的瞬间</h3>
+          <p id="resultMoment"></p>
+        </article>
+        <article class="report-card">
+          <span class="card-number">02</span>
+          <h3>容易被误会的地方</h3>
+          <p id="resultMisread"></p>
+        </article>
+        <article class="report-card">
+          <span class="card-number">03</span>
+          <h3>你的相处说明书</h3>
+          <p id="resultGuide"></p>
+        </article>
+      </section>
+
+      <section class="match-card">
+        <div class="match-label">BEST MATCH</div>
+        <div class="match-avatar" id="matchAvatar"></div>
+        <div class="match-copy">
+          <h3>最合拍的修勾搭子：<span id="matchDog"></span></h3>
+          <p id="matchReason"></p>
+        </div>
+      </section>
+
+      <div class="result-actions">
+        <button class="primary-button" id="copyButton" type="button">复制我的结果</button>
+        <button class="secondary-button" id="retakeButton" type="button">重新测一次</button>
+      </div>
+
+      <section class="history-section" id="historySection" aria-labelledby="historyTitle">
+        <div class="section-heading compact">
+          <div>
+            <p class="eyebrow"><span></span> SAVED LOCALLY</p>
+            <h2 id="historyTitle">最近测过的修勾</h2>
+          </div>
+        </div>
+        <div class="history-list" id="historyList"></div>
+      </section>
+
+      <p class="disclaimer">
+        结果仅反映本次回答中的倾向。你会随着经历变化，不需要被任何一只修勾定义。
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>修勾研究所 · 原创小测</span>
+    <span>本测试与任何游戏、宠物品牌或 MBTI 官方无关 · <a href="credits.html">狗狗图片来源</a></span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
