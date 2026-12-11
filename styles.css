@@ -510,6 +510,17 @@ button {
   object-fit: cover;
 }
 
+.dog-sprite-avatar {
+  width: 88%;
+  aspect-ratio: 1;
+  border-radius: 16px;
+  background-color: rgba(255, 255, 255, 0.42);
+  background-image: var(--sprite-url);
+  background-repeat: no-repeat;
+  background-size: 400% 400%;
+  background-position: var(--sprite-x) var(--sprite-y);
+}
+
 .dog-index-card h3 {
   margin: 13px 0 3px;
   font-family: "Songti SC", "STSong", serif;

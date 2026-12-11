@@ -482,6 +482,7 @@
   };
 
   const STORAGE_KEY = "dog-persona-history-v1";
+  const ASSET_PREFIX = "";
   const state = {
     index: 0,
     answers: Array(QUESTIONS.length).fill(null),
@@ -608,13 +609,29 @@
     return `
       <div class="dog-visual">
         <img
-          src="${code}.jpg?v=cute-v5"
+          src="${ASSET_PREFIX}${code}.jpg?v=cute-v6"
           alt="${dog.dog}"
           loading="${loading}"
+          decoding="async"
+          ${options && options.eager ? 'fetchpriority="high"' : ""}
           draggable="false"
           style="--dog-position:${dog.imagePosition || "center 34%"};"
           onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
         <div class="dog-fallback" hidden>${fallback}</div>
+      </div>`;
+  }
+
+  function dogThumb(code) {
+    const order = ["INTJ", "INTP", "ENTJ", "ENTP", "INFJ", "INFP", "ENFJ", "ENFP", "ISTJ", "ISFJ", "ESTJ", "ESFJ", "ISTP", "ISFP", "ESTP", "ESFP"];
+    const index = order.indexOf(code);
+    const row = Math.floor(index / 4);
+    const col = index % 4;
+    return `
+      <div
+        class="dog-sprite-avatar"
+        role="img"
+        aria-label="${DOGS[code].dog}"
+        style="--sprite-x:${col * 33.3333}%;--sprite-y:${row * 33.3333}%;--sprite-url:url('${ASSET_PREFIX}dog-sprite.jpg?v=sprite-v1');">
       </div>`;
   }
 
@@ -631,7 +648,7 @@
       const dog = DOGS[code];
       return `
         <article class="dog-index-card" style="--dog-bg:${dog.colors.bg}">
-          <div class="dog-index-art">${dogVisual(code)}</div>
+          <div class="dog-index-art">${dogThumb(code)}</div>
           <h3>${dog.dog}</h3>
           <p>${dog.short}</p>
           <span class="dog-index-tag">${dog.tag}</span>
